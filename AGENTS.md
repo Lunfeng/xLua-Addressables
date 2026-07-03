@@ -1,0 +1,11 @@
+内容要求：
+- 项目是 Unity + xLua + Addressables 热更新框架
+- 所有运行时代码放在 Assets/Game/HotUpdate/Runtime
+- 所有编辑器工具放在 Assets/Game/HotUpdate/Editor
+- Lua 示例脚本放在 Assets/Game/HotUpdate/Lua
+- 每次修改前先说明计划
+- 每次修改后列出改动文件、验证方式、潜在风险
+- 不允许大范围重构无关代码
+- 不允许修改 ProjectSettings，除非任务明确要求
+- 不允许把平台密钥、CDN 密钥、私有 token 写进仓库
+- 代码风格使用清晰、可维护、少反射、少魔法字符串
