@@ -2,7 +2,28 @@
 
 ## 当前阶段
 
-当前已完成 Bootstrap 状态机、数据契约、环境 Profile 系统、真实 Manifest 版本检查、Addressables 初始化和 Catalog 检查/更新。内容下载、资源服务和 Lua 执行仍为 Stub。
+当前已完成 Bootstrap 状态机、数据契约、环境 Profile 系统、真实 Manifest 版本检查、Addressables 初始化、Catalog 检查/更新、内容下载和 Lua 包缓存。资源服务和 Lua 执行仍为 Stub。
+
+Lua 包模块当前支持：
+
+- 使用 ScriptedImporter 将 UTF-8 `.lua` 文件导入为 `TextAsset`。
+- 按 `lua-core` Label 查询全部 `TextAsset` Resource Location。
+- 根据 Address 生成稳定模块名，例如 `lua/framework/event` → `Framework.Event`。
+- 并行启动 Addressables 加载，并保留模块到 Address 的映射。
+- 校验空脚本、非法模块名、重复模块和缺失入口模块。
+- 在 `LuaPackageCache` 中保存 `模块名 → byte[]`，并持有资产句柄。
+- Label 或 `luaVersion` 变化时释放旧缓存；退出顺序为先关闭 LuaService，再释放 Lua 包。
+
+内容下载模块当前支持：
+
+- 对 Manifest 的 `requiredLabels` 去重并计算下载大小。
+- 按阈值生成无需下载、静默下载或需要确认的计划。
+- MVP 通过 `AutoConfirmLargeDownloads` 模拟大更新确认。
+- 使用 Unity Cache 可用空间进行下载前检查。
+- 使用 `DownloadDependenciesAsync` 和 `GetDownloadStatus()` 更新字节进度。
+- 网络/Provider 失败按配置次数递增退避重试。
+- 强更失败阻止启动；非强更失败标记使用稳定内容。
+- 所有大小计算和下载句柄均在完成后释放。
 
 Catalog 模块当前支持：
 
@@ -46,14 +67,12 @@ Addressables 初始化当前支持：
 
 ## 推荐实施顺序
 
-1. 实现 `ContentDownloadService`：计算大小、静默/提示阈值、进度、重试和磁盘空间错误。
-2. 实现 `LuaPackageService`：按 `lua-core` Label 异步加载 Lua `TextAsset` 并建立模块字节缓存。
-3. 实现 `LuaService`：创建唯一 `LuaEnv`、注册同步 Loader、执行 `Main.lua` 并管理释放顺序。
-4. 实现 `AssetService`：统一资源、Prefab、音频、图片、特效和场景的加载与释放。
-5. 增加最小更新 UI：显示阶段、大小、进度、确认、重试和强更提示。
-6. 增加 Editor 构建校验、Lua 导入、Addressables 分组、Manifest 生成和构建报告。
-7. 维护 xLua 生成配置和 `link.xml`，完成 Android IL2CPP 真机验证。
-8. 第二阶段支持 iOS、Manifest 正式签名和模块化异步 Lua 包。
+1. 实现 `LuaService`：创建唯一 `LuaEnv`、注册同步 Loader、执行 `Main.lua` 并管理释放顺序。
+2. 实现 `AssetService`：统一资源、Prefab、音频、图片、特效和场景的加载与释放。
+3. 增加最小更新 UI：显示阶段、大小、进度、确认、重试和强更提示。
+4. 增加 Editor 构建校验、Lua Address/Label 自动收集、Manifest 生成和构建报告。
+5. 维护 xLua 生成配置和 `link.xml`，完成 Android IL2CPP 真机验证。
+6. 第二阶段支持 iOS、Manifest 正式签名和模块化异步 Lua 包。
 
 ## 每阶段验收原则
 

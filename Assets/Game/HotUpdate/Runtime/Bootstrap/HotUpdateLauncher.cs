@@ -12,10 +12,13 @@ namespace Game.HotUpdate
         private CancellationTokenSource cancellationSource;
         private IAddressablesService addressablesService;
         private ICatalogUpdateService catalogUpdateService;
+        private IContentDownloadService contentDownloadService;
         private IAssetService assetService;
+        private ILuaPackageService luaPackageService;
         private ILuaService luaService;
 
         public HotUpdateBootstrap Bootstrap { get; private set; }
+        public HotUpdateContext Context { get; private set; }
 
         private async void Start()
         {
@@ -35,6 +38,8 @@ namespace Game.HotUpdate
             // Launcher 生命周期内复用同一实例，重复 RunAsync 不会重复初始化 Addressables。
             addressablesService ??= new AddressablesService();
             catalogUpdateService ??= new CatalogUpdateService(addressablesService);
+            contentDownloadService ??= new ContentDownloadService(addressablesService);
+            luaPackageService ??= new LuaPackageService(addressablesService);
             assetService = new StubAssetService();
             luaService = new StubLuaService();
             EnvironmentService environmentService = new EnvironmentService(environmentProfiles);
@@ -44,15 +49,15 @@ namespace Game.HotUpdate
                 new VersionService(),
                 addressablesService,
                 catalogUpdateService,
-                new StubContentDownloadService(),
+                contentDownloadService,
                 assetService,
-                new StubLuaPackageService(),
+                luaPackageService,
                 luaService,
                 diagnostics);
 
             // 配置由 Initialize 阶段解析后写入 Context，此处有意传入 null。
-            HotUpdateContext context = new HotUpdateContext(null, cancellationSource.Token);
-            return Bootstrap.RunAsync(context, cancellationSource.Token);
+            Context = new HotUpdateContext(null, cancellationSource.Token);
+            return Bootstrap.RunAsync(Context, cancellationSource.Token);
         }
 
         private void OnDestroy()
@@ -61,6 +66,8 @@ namespace Game.HotUpdate
             cancellationSource?.Dispose();
             cancellationSource = null;
             luaService?.Shutdown();
+            // LuaEnv（未来真实实现）必须先关闭，再释放其脚本缓存和 Addressables 句柄。
+            luaPackageService?.Release();
             assetService?.ReleaseAll();
         }
     }

@@ -8,6 +8,16 @@ namespace Game.HotUpdate
     /// </summary>
     public static class AddressablesHandleUtility
     {
+        public static void Release(ref AsyncOperationHandle handle)
+        {
+            if (handle.IsValid())
+            {
+                Addressables.Release(handle);
+            }
+
+            handle = default;
+        }
+
         public static void Release<T>(ref AsyncOperationHandle<T> handle)
         {
             if (handle.IsValid())
@@ -19,4 +29,3 @@ namespace Game.HotUpdate
         }
     }
 }
-

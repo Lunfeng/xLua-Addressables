@@ -122,6 +122,50 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &542894604
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 542894606}
+  - component: {fileID: 542894605}
+  m_Layer: 0
+  m_Name: ClearCache
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &542894605
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 542894604}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9334fa71b673e4548990d7db721db035, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!4 &542894606
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 542894604}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1173182512
 GameObject:
   m_ObjectHideFlags: 0
@@ -250,22 +294,6 @@ MonoBehaviour:
     Profiles:
     - Name: Development
       Environment: 0
-      RunMode: 0
-      ManifestUrl: http://localhost:8080/manifest.json
-      AndroidLocalHost: 
-      AppVersionOverride: 
-      ProtocolVersion: 1
-      LuaLabel: lua-core
-      EntryModule: Main
-      RequiredLabels:
-      - lua-core
-      - game-core
-      LargeUpdateThresholdBytes: 52428800
-      RequestTimeoutSeconds: 15
-      MaxRetryCount: 3
-      AllowOffline: 1
-    - Name: Local Simulation
-      Environment: 0
       RunMode: 1
       ManifestUrl: http://localhost:8080/manifest.json
       AndroidLocalHost: 
@@ -277,6 +305,24 @@ MonoBehaviour:
       - lua-core
       - game-core
       LargeUpdateThresholdBytes: 52428800
+      AutoConfirmLargeDownloads: 1
+      RequestTimeoutSeconds: 15
+      MaxRetryCount: 3
+      AllowOffline: 1
+    - Name: Local Simulation
+      Environment: 0
+      RunMode: 0
+      ManifestUrl: http://localhost:8080/manifest.json
+      AndroidLocalHost: 
+      AppVersionOverride: 
+      ProtocolVersion: 1
+      LuaLabel: lua-core
+      EntryModule: Main
+      RequiredLabels:
+      - lua-core
+      - game-core
+      LargeUpdateThresholdBytes: 52428800
+      AutoConfirmLargeDownloads: 1
       RequestTimeoutSeconds: 15
       MaxRetryCount: 3
       AllowOffline: 1
@@ -293,6 +339,7 @@ MonoBehaviour:
       - lua-core
       - game-core
       LargeUpdateThresholdBytes: 52428800
+      AutoConfirmLargeDownloads: 1
       RequestTimeoutSeconds: 15
       MaxRetryCount: 3
       AllowOffline: 1
@@ -309,6 +356,7 @@ MonoBehaviour:
       - lua-core
       - game-core
       LargeUpdateThresholdBytes: 52428800
+      AutoConfirmLargeDownloads: 1
       RequestTimeoutSeconds: 15
       MaxRetryCount: 3
       AllowOffline: 1
@@ -421,68 +469,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 50, y: -30, z: 0}
---- !u!1001 &6585096940132944551
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 5686942136842406855, guid: cd31d2a69c9bd124e88f1933fd7577d3, type: 3}
-      propertyPath: m_Name
-      value: Cylinder
-      objectReference: {fileID: 0}
-    - target: {fileID: 7505624092151700744, guid: cd31d2a69c9bd124e88f1933fd7577d3, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7505624092151700744, guid: cd31d2a69c9bd124e88f1933fd7577d3, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7505624092151700744, guid: cd31d2a69c9bd124e88f1933fd7577d3, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7505624092151700744, guid: cd31d2a69c9bd124e88f1933fd7577d3, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7505624092151700744, guid: cd31d2a69c9bd124e88f1933fd7577d3, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7505624092151700744, guid: cd31d2a69c9bd124e88f1933fd7577d3, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7505624092151700744, guid: cd31d2a69c9bd124e88f1933fd7577d3, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7505624092151700744, guid: cd31d2a69c9bd124e88f1933fd7577d3, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7505624092151700744, guid: cd31d2a69c9bd124e88f1933fd7577d3, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7505624092151700744, guid: cd31d2a69c9bd124e88f1933fd7577d3, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: cd31d2a69c9bd124e88f1933fd7577d3, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 1173182515}
   - {fileID: 2123645441}
+  - {fileID: 542894606}
   - {fileID: 1437758373}
-  - {fileID: 6585096940132944551}

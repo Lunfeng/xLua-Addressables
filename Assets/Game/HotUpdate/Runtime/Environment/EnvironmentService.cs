@@ -77,6 +77,7 @@ namespace Game.HotUpdate
                     ? Array.Empty<string>()
                     : (string[])profile.RequiredLabels.Clone(),
                 LargeUpdateThresholdBytes = profile.LargeUpdateThresholdBytes,
+                AutoConfirmLargeDownloads = profile.AutoConfirmLargeDownloads,
                 RequestTimeoutSeconds = profile.RequestTimeoutSeconds,
                 MaxRetryCount = profile.MaxRetryCount,
                 AllowOffline = profile.AllowOffline
@@ -84,4 +85,3 @@ namespace Game.HotUpdate
         }
     }
 }
-

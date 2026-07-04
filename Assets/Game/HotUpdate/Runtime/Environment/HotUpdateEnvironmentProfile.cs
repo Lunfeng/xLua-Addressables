@@ -22,9 +22,10 @@ namespace Game.HotUpdate
         public string EntryModule = "Main";
         public string[] RequiredLabels = { "lua-core", "game-core" };
         public long LargeUpdateThresholdBytes = 50L * 1024L * 1024L;
+        // 当前没有复杂 UI；开启后大更新会记录确认日志并继续下载。
+        public bool AutoConfirmLargeDownloads = true;
         public int RequestTimeoutSeconds = 15;
         public int MaxRetryCount = 3;
         public bool AllowOffline = true;
     }
 }
-

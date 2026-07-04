@@ -13,6 +13,9 @@ namespace Game.HotUpdate
                 ? HotUpdateResult.Failed(HotUpdateErrorCode.Cancelled, "Lua package preparation was cancelled.")
                 : HotUpdateResult.Succeeded($"Stub Lua package prepared for label '{context.Config.LuaLabel}'."));
         }
+
+        public void Release()
+        {
+        }
     }
 }
-

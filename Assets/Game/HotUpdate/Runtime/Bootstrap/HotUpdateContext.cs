@@ -20,6 +20,8 @@ namespace Game.HotUpdate
         public bool UsedFallbackManifest { get; set; }
         public CatalogUpdatePlan CatalogUpdatePlan { get; set; }
         public CatalogUpdateResult CatalogUpdateResult { get; set; }
+        public ContentDownloadPlan DownloadPlan { get; set; }
+        public LuaPackageCache LuaPackageCache { get; set; }
         public HotUpdateProgress Progress { get; }
         public long DownloadSizeBytes { get; set; }
         public CancellationToken CancellationToken { get; }

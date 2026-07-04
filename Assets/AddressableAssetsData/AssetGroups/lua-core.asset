@@ -10,27 +10,30 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
-  m_Name: Prefabs
+  m_Name: lua-core
   m_EditorClassIdentifier: 
-  m_GroupName: Prefabs
+  m_GroupName: lua-core
   m_Data:
     m_SerializedData: []
   m_GUID: 27e1cb88614f7ca469e1297f28e2b58d
   m_SerializeEntries:
-  - m_GUID: 0c9365817497920468e49251e15263e0
-    m_Address: Sphere
+  - m_GUID: 97c7160ca73aa6141ab09f0618ae2211
+    m_Address: Main
     m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: cd31d2a69c9bd124e88f1933fd7577d3
-    m_Address: Cylinder
-    m_ReadOnly: 0
-    m_SerializedLabels: []
+    m_SerializedLabels:
+    - lua-core
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: d14a6ec976484694587c6b5e50274801
     m_Address: Cube
     m_ReadOnly: 0
-    m_SerializedLabels: []
+    m_SerializedLabels:
+    - lua-core
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f72154c0afe5e1345b4656cf5cd130f2
+    m_Address: Assets/Game/Prefabs/Quad.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - lua-core
     FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 0
   m_Settings: {fileID: 11400000, guid: 49f2360c1fa407044897c72538b18f97, type: 2}

@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e5d17a21594effb4e9591490b009e7aa, type: 3}
-  m_Name: Prefabs_BundledAssetGroupSchema
+  m_Name: lua-core_BundledAssetGroupSchema
   m_EditorClassIdentifier: 
   m_Group: {fileID: 11400000, guid: 9b781cc841fbda24faa85467ffa07611, type: 2}
   m_InternalBundleIdMode: 1
@@ -34,9 +34,9 @@ MonoBehaviour:
   m_RedirectLimit: -1
   m_RetryCount: 0
   m_BuildPath:
-    m_Id: 6955e0bca7f0df349b83a2ed6c51c856
+    m_Id: aef800b1633278a4cb298bb8fef2e793
   m_LoadPath:
-    m_Id: f324b7ffd1662db4e97b00cf4b6442ff
+    m_Id: 40abbe2bad8aeb34bafffa825b773a2d
   m_BundleMode: 0
   m_AssetBundleProviderType:
     m_AssemblyName: Unity.ResourceManager, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null

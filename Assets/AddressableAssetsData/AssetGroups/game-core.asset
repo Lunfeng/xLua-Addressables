@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: game-core
+  m_EditorClassIdentifier: 
+  m_GroupName: game-core
+  m_Data:
+    m_SerializedData: []
+  m_GUID: b88d91e818b37e24bb5b87f94f9b4c33
+  m_SerializeEntries:
+  - m_GUID: 0c9365817497920468e49251e15263e0
+    m_Address: Sphere
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-core
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c8d4352b2b0ba4448a73b14ab12dae3d
+    m_Address: Assets/Game/Images/Figure2.png
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-core
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cd31d2a69c9bd124e88f1933fd7577d3
+    m_Address: Cylinder
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game-core
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: 49f2360c1fa407044897c72538b18f97, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: d86bd82ff89ba844f802d29e34c8e29c, type: 2}
+    - {fileID: 11400000, guid: 8312d9454f35108498f3a400bc96d7f9, type: 2}

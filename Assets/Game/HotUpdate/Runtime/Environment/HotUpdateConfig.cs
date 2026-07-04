@@ -15,6 +15,7 @@ namespace Game.HotUpdate
         public string EntryModule = "Main";
         public string[] RequiredLabels = { "lua-core", "game-core" };
         public long LargeUpdateThresholdBytes = 50L * 1024L * 1024L;
+        public bool AutoConfirmLargeDownloads = true;
         public int RequestTimeoutSeconds = 15;
         public int MaxRetryCount = 3;
         public bool AllowOffline = true;
