@@ -2,7 +2,27 @@
 
 ## 当前阶段
 
-当前已完成 Bootstrap 状态机、数据契约、环境 Profile 系统、真实 Manifest 版本检查、Addressables 初始化、Catalog 检查/更新、内容下载和 Lua 包缓存。资源服务和 Lua 执行仍为 Stub。
+当前已完成 Bootstrap 状态机、数据契约、环境 Profile 系统、真实 Manifest 版本检查、Addressables 初始化、Catalog 检查/更新、内容下载、Lua 包缓存、xLua 执行闭环以及普通资源/Prefab 服务。
+
+资源服务当前支持：
+
+- 普通资源按 `(Address, Type)` 共用一个 Addressables Handle。
+- 并发加载复用同一任务，成功调用各自增加引用计数。
+- 引用归零后释放普通资源句柄。
+- Prefab 每次实例化单独记录，并通过 `Addressables.ReleaseInstance` 释放。
+- 取消发生在加载期间时，等待 Addressables 收尾后撤销本次引用。
+- `ReleaseAll` 输出残留数量并清理全部资源和实例。
+- 当前不包含场景加载，也未直接向 Lua 暴露泛型 API。
+
+Lua 运行时当前支持：
+
+- 创建并持有唯一 `LuaEnv`，重复启动保持幂等。
+- 通过同步自定义 Loader 从 `LuaPackageCache` 返回模块字节。
+- `require("Main")` 并要求入口返回生命周期表。
+- 通过 `LuaRuntimeDriver` 每帧调用 `Main.Update(deltaTime)` 和 `LuaEnv.Tick()`。
+- Update 异常只上报一次，之后停止继续调用 Lua Update。
+- Shutdown 顺序为 Main.Shutdown → LuaFunction/LuaTable.Dispose → LuaEnv.Dispose → LuaPackageCache.Dispose。
+- 使用 LuaFunction 而非 C# delegate，减少生成配置和回调残留风险。
 
 Lua 包模块当前支持：
 
@@ -67,11 +87,11 @@ Addressables 初始化当前支持：
 
 ## 推荐实施顺序
 
-1. 实现 `LuaService`：创建唯一 `LuaEnv`、注册同步 Loader、执行 `Main.lua` 并管理释放顺序。
-2. 实现 `AssetService`：统一资源、Prefab、音频、图片、特效和场景的加载与释放。
-3. 增加最小更新 UI：显示阶段、大小、进度、确认、重试和强更提示。
-4. 增加 Editor 构建校验、Lua Address/Label 自动收集、Manifest 生成和构建报告。
-5. 维护 xLua 生成配置和 `link.xml`，完成 Android IL2CPP 真机验证。
+1. 增加最小更新 UI：显示阶段、大小、进度、确认、重试和强更提示。
+2. 为 Lua 增加少量非泛型资源桥接接口，并维护 xLua 生成配置。
+3. 增加 Editor 构建校验、Lua Address/Label 自动收集、Manifest 生成和构建报告。
+4. 扩展 AssetService 场景加载，并明确场景句柄所有权。
+5. 完成 Android IL2CPP 真机验证和 `link.xml` 校验。
 6. 第二阶段支持 iOS、Manifest 正式签名和模块化异步 Lua 包。
 
 ## 每阶段验收原则

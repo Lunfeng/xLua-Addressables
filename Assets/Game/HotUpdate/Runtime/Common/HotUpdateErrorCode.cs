@@ -13,9 +13,12 @@ namespace Game.HotUpdate
         CatalogUpdateFailed,
         DownloadSizeCheckFailed,
         ContentDownloadFailed,
+        AssetServiceInitializeFailed,
+        AssetLoadFailed,
+        AssetInstantiateFailed,
         LuaPrepareFailed,
         LuaStartFailed,
+        LuaRuntimeFailed,
         Unknown
     }
 }
-

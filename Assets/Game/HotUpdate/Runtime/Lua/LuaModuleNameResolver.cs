@@ -57,9 +57,15 @@ namespace Game.HotUpdate
                 return string.Empty;
             }
 
-            string[] segments = moduleName.Trim().Replace('/', '.').Split('.');
+            string normalized = RemoveKnownExtensions(moduleName.Trim().Replace('\\', '/'));
+            string[] segments = normalized.Replace('/', '.').Split('.');
             for (int index = 0; index < segments.Length; index++)
             {
+                if (!IsValidSegment(segments[index]))
+                {
+                    return string.Empty;
+                }
+
                 segments[index] = UppercaseFirst(segments[index]);
             }
 
@@ -109,4 +115,3 @@ namespace Game.HotUpdate
         }
     }
 }
-
