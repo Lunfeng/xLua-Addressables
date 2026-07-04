@@ -244,19 +244,74 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   runOnStart: 1
-  config:
-    Environment: 0
-    RunMode: 0
-    ManifestUrl: http://localhost:8080/manifest.json
-    LuaLabel: lua-core
-    EntryModule: Main
-    RequiredLabels:
-    - lua-core
-    - game-core
-    LargeUpdateThresholdBytes: 52428800
-    RequestTimeoutSeconds: 15
-    MaxRetryCount: 3
-    AllowOffline: 1
+  environmentProfiles:
+    SelectedEnvironment: 0
+    SelectedRunMode: 1
+    Profiles:
+    - Name: Development
+      Environment: 0
+      RunMode: 0
+      ManifestUrl: http://localhost:8080/manifest.json
+      AndroidLocalHost: 
+      AppVersionOverride: 
+      ProtocolVersion: 1
+      LuaLabel: lua-core
+      EntryModule: Main
+      RequiredLabels:
+      - lua-core
+      - game-core
+      LargeUpdateThresholdBytes: 52428800
+      RequestTimeoutSeconds: 15
+      MaxRetryCount: 3
+      AllowOffline: 1
+    - Name: Local Simulation
+      Environment: 0
+      RunMode: 1
+      ManifestUrl: http://localhost:8080/manifest.json
+      AndroidLocalHost: 
+      AppVersionOverride: 
+      ProtocolVersion: 1
+      LuaLabel: lua-core
+      EntryModule: Main
+      RequiredLabels:
+      - lua-core
+      - game-core
+      LargeUpdateThresholdBytes: 52428800
+      RequestTimeoutSeconds: 15
+      MaxRetryCount: 3
+      AllowOffline: 1
+    - Name: Staging CDN
+      Environment: 1
+      RunMode: 2
+      ManifestUrl: https://staging.example.invalid/manifest.json
+      AndroidLocalHost: 
+      AppVersionOverride: 
+      ProtocolVersion: 1
+      LuaLabel: lua-core
+      EntryModule: Main
+      RequiredLabels:
+      - lua-core
+      - game-core
+      LargeUpdateThresholdBytes: 52428800
+      RequestTimeoutSeconds: 15
+      MaxRetryCount: 3
+      AllowOffline: 1
+    - Name: Production CDN
+      Environment: 2
+      RunMode: 2
+      ManifestUrl: http://localhost:8080/manifest.json
+      AndroidLocalHost: 
+      AppVersionOverride: 
+      ProtocolVersion: 1
+      LuaLabel: lua-core
+      EntryModule: Main
+      RequiredLabels:
+      - lua-core
+      - game-core
+      LargeUpdateThresholdBytes: 52428800
+      RequestTimeoutSeconds: 15
+      MaxRetryCount: 3
+      AllowOffline: 1
 --- !u!4 &1437758373
 Transform:
   m_ObjectHideFlags: 0

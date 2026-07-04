@@ -7,7 +7,7 @@ namespace Game.HotUpdate
     public sealed class HotUpdateLauncher : MonoBehaviour
     {
         [SerializeField] private bool runOnStart = true;
-        [SerializeField] private HotUpdateConfig config = new HotUpdateConfig();
+        [SerializeField] private EnvironmentProfileCollection environmentProfiles = new EnvironmentProfileCollection();
 
         private CancellationTokenSource cancellationSource;
         private IAssetService assetService;
@@ -32,9 +32,10 @@ namespace Game.HotUpdate
             IHotUpdateDiagnostics diagnostics = new HotUpdateDiagnostics();
             assetService = new StubAssetService();
             luaService = new StubLuaService();
+            EnvironmentService environmentService = new EnvironmentService(environmentProfiles);
 
             Bootstrap = new HotUpdateBootstrap(
-                new EnvironmentService(config),
+                environmentService,
                 new VersionService(),
                 new StubAddressablesService(),
                 new StubCatalogUpdateService(),
@@ -44,7 +45,8 @@ namespace Game.HotUpdate
                 luaService,
                 diagnostics);
 
-            HotUpdateContext context = new HotUpdateContext(config, cancellationSource.Token);
+            // 配置由 Initialize 阶段解析后写入 Context，此处有意传入 null。
+            HotUpdateContext context = new HotUpdateContext(null, cancellationSource.Token);
             return Bootstrap.RunAsync(context, cancellationSource.Token);
         }
 
@@ -58,4 +60,3 @@ namespace Game.HotUpdate
         }
     }
 }
-

@@ -11,7 +11,8 @@ namespace Game.HotUpdate
             Progress = new HotUpdateProgress();
         }
 
-        public HotUpdateConfig Config { get; }
+        // Environment 阶段成功后赋值，后续服务只能使用已经校验通过的配置。
+        public HotUpdateConfig Config { get; set; }
         public HotUpdateManifest BuiltinManifest { get; set; }
         public HotUpdateManifest RemoteManifest { get; set; }
         public HotUpdateManifest ActiveManifest { get; set; }

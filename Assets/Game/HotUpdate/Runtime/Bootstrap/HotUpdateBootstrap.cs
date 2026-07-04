@@ -129,9 +129,19 @@ namespace Game.HotUpdate
             CancellationToken cancellationToken)
         {
             HotUpdateResult result = await environmentService.InitializeAsync(cancellationToken);
-            return result.IsSuccess
-                ? await assetService.InitializeAsync(context, cancellationToken)
-                : result;
+            if (!result.IsSuccess)
+            {
+                return result;
+            }
+
+            if (!string.IsNullOrEmpty(result.Message))
+            {
+                diagnostics.LogInfo(result.Message);
+            }
+
+            // Profile 解析和验证完成前，Context 不向其他服务暴露配置。
+            context.Config = environmentService.Config;
+            return await assetService.InitializeAsync(context, cancellationToken);
         }
 
         private async Task<HotUpdateResult> RunStageAsync(

@@ -256,9 +256,20 @@ namespace Game.HotUpdate
 
         private static bool IsChannelCompatible(HotUpdateEnvironment environment, string channel)
         {
-            string expected = environment == HotUpdateEnvironment.Production
-                ? "prod"
-                : environment.ToString().ToLowerInvariant();
+            string expected;
+            switch (environment)
+            {
+                case HotUpdateEnvironment.Development:
+                    expected = "dev";
+                    break;
+                case HotUpdateEnvironment.Production:
+                    expected = "prod";
+                    break;
+                default:
+                    expected = "staging";
+                    break;
+            }
+
             return string.Equals(expected, channel, StringComparison.OrdinalIgnoreCase);
         }
 

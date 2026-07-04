@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "channel": "dev",
+  "platform": "WindowsEditor",
+  "appVersion": "1.0.0",
+  "minAppVersion": "0.0.0",
+  "maxAppVersion": "999.999.x",
+  "protocolVersion": 1,
+  "resVersion": "0.0.1",
+  "luaVersion": "0.0.1",
+  "catalogUrl": "http://localhost:8080/catalog.json",
+  "mandatoryUpdate": false,
+  "allowOffline": true,
+  "entryModule": "Main",
+  "requiredLabels": [
+    "lua-core",
+    "game-core"
+  ],
+  "contentSize": 0,
+  "timestampUtc": "2026-07-04T00:00:00Z",
+  "hashAlgorithm": "SHA256",
+  "signature": ""
+}
+
