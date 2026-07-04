@@ -18,6 +18,8 @@ namespace Game.HotUpdate
         public HotUpdateManifest ActiveManifest { get; set; }
         public VersionCheckResult VersionCheckResult { get; set; }
         public bool UsedFallbackManifest { get; set; }
+        public CatalogUpdatePlan CatalogUpdatePlan { get; set; }
+        public CatalogUpdateResult CatalogUpdateResult { get; set; }
         public HotUpdateProgress Progress { get; }
         public long DownloadSizeBytes { get; set; }
         public CancellationToken CancellationToken { get; }

@@ -10,6 +10,8 @@ namespace Game.HotUpdate
         [SerializeField] private EnvironmentProfileCollection environmentProfiles = new EnvironmentProfileCollection();
 
         private CancellationTokenSource cancellationSource;
+        private IAddressablesService addressablesService;
+        private ICatalogUpdateService catalogUpdateService;
         private IAssetService assetService;
         private ILuaService luaService;
 
@@ -30,6 +32,9 @@ namespace Game.HotUpdate
             cancellationSource = new CancellationTokenSource();
 
             IHotUpdateDiagnostics diagnostics = new HotUpdateDiagnostics();
+            // Launcher 生命周期内复用同一实例，重复 RunAsync 不会重复初始化 Addressables。
+            addressablesService ??= new AddressablesService();
+            catalogUpdateService ??= new CatalogUpdateService(addressablesService);
             assetService = new StubAssetService();
             luaService = new StubLuaService();
             EnvironmentService environmentService = new EnvironmentService(environmentProfiles);
@@ -37,8 +42,8 @@ namespace Game.HotUpdate
             Bootstrap = new HotUpdateBootstrap(
                 environmentService,
                 new VersionService(),
-                new StubAddressablesService(),
-                new StubCatalogUpdateService(),
+                addressablesService,
+                catalogUpdateService,
                 new StubContentDownloadService(),
                 assetService,
                 new StubLuaPackageService(),
