@@ -15,9 +15,10 @@ namespace Game.HotUpdate
         public HotUpdateManifest BuiltinManifest { get; set; }
         public HotUpdateManifest RemoteManifest { get; set; }
         public HotUpdateManifest ActiveManifest { get; set; }
+        public VersionCheckResult VersionCheckResult { get; set; }
+        public bool UsedFallbackManifest { get; set; }
         public HotUpdateProgress Progress { get; }
         public long DownloadSizeBytes { get; set; }
         public CancellationToken CancellationToken { get; }
     }
 }
-

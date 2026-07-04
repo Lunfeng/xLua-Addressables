@@ -99,6 +99,18 @@ namespace Game.HotUpdate
                     () => luaService.StartAsync(context, cancellationToken));
                 if (!result.IsSuccess) return EnterFailed(result);
 
+                // 只有 Lua 入口成功后才提交稳定 Manifest，确保离线回退目标确实可启动。
+                HotUpdateResult cacheResult = await versionService.CommitStableManifestAsync(context, cancellationToken);
+                if (cacheResult.IsSuccess)
+                {
+                    diagnostics.LogInfo(cacheResult.Message);
+                }
+                else
+                {
+                    // 缓存写入失败不影响本次已完成的启动，但必须留下诊断信息。
+                    diagnostics.LogWarning(cacheResult.Message);
+                }
+
                 SetStage(HotUpdateStage.Running);
                 return HotUpdateResult.Succeeded("Hot update Stub flow reached Running.");
             }

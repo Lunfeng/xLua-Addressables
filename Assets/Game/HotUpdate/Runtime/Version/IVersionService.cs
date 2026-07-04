@@ -8,6 +8,6 @@ namespace Game.HotUpdate
         Task<HotUpdateResult> LoadBuiltinManifestAsync(HotUpdateContext context, CancellationToken cancellationToken);
         Task<HotUpdateResult> FetchRemoteManifestAsync(HotUpdateContext context, CancellationToken cancellationToken);
         Task<HotUpdateResult> CheckCompatibilityAsync(HotUpdateContext context, CancellationToken cancellationToken);
+        Task<HotUpdateResult> CommitStableManifestAsync(HotUpdateContext context, CancellationToken cancellationToken);
     }
 }
-

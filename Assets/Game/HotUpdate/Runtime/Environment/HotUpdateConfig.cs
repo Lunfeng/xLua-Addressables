@@ -5,6 +5,9 @@ namespace Game.HotUpdate
     [Serializable]
     public sealed class HotUpdateConfig
     {
+        // 留空时使用 Application.version，便于正式包遵循 Player Settings 中的版本号。
+        public string AppVersionOverride = string.Empty;
+        public int ProtocolVersion = 1;
         public HotUpdateEnvironment Environment = HotUpdateEnvironment.Development;
         public HotUpdateRunMode RunMode = HotUpdateRunMode.Development;
         public string ManifestUrl = "http://localhost:8080/manifest.json";
@@ -17,4 +20,3 @@ namespace Game.HotUpdate
         public bool AllowOffline = true;
     }
 }
-
