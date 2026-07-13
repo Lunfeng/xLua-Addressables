@@ -1,0 +1,9 @@
+<linker>
+  <!-- Lua 资源桥接由脚本动态访问，IL2CPP stripping 无法仅靠静态调用完整推断。 -->
+  <assembly fullname="Assembly-CSharp">
+    <type fullname="Game.HotUpdate.LuaAssetBridge" preserve="all" />
+    <type fullname="Game.HotUpdate.LuaAssetResponse" preserve="all" />
+    <type fullname="Game.HotUpdate.LuaAssetKind" preserve="all" />
+    <type fullname="Game.HotUpdate.HotUpdateErrorCode" preserve="all" />
+  </assembly>
+</linker>

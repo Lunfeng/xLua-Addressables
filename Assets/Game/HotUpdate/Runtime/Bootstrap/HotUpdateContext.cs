@@ -1,4 +1,5 @@
 using System.Threading;
+using System;
 
 namespace Game.HotUpdate
 {
@@ -25,5 +26,13 @@ namespace Game.HotUpdate
         public HotUpdateProgress Progress { get; }
         public long DownloadSizeBytes { get; set; }
         public CancellationToken CancellationToken { get; }
+
+        public event Action<HotUpdateProgress> ProgressChanged;
+
+        /// <summary>通知 UI 当前 Progress 对象已更新；事件始终在 Unity 主线程触发。</summary>
+        public void NotifyProgressChanged()
+        {
+            ProgressChanged?.Invoke(Progress);
+        }
     }
 }

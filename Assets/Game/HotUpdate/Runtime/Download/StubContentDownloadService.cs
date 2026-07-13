@@ -1,3 +1,4 @@
+using System;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -6,6 +7,11 @@ namespace Game.HotUpdate
     public sealed class StubContentDownloadService : IContentDownloadService
     {
         public string Name => nameof(StubContentDownloadService);
+        public event Action<ContentDownloadPlan> ConfirmationRequired
+        {
+            add { }
+            remove { }
+        }
 
         public Task<HotUpdateResult> CalculateDownloadSizeAsync(
             HotUpdateContext context,
@@ -35,10 +41,14 @@ namespace Game.HotUpdate
             return Task.FromResult(HotUpdateResult.Succeeded("Stub content download completed."));
         }
 
+        public bool ResolveConfirmation(bool confirmed)
+        {
+            return false;
+        }
+
         private static Task<HotUpdateResult> Cancelled()
         {
             return Task.FromResult(HotUpdateResult.Failed(HotUpdateErrorCode.Cancelled, "Download operation was cancelled."));
         }
     }
 }
-

@@ -112,7 +112,7 @@ namespace Game.HotUpdate
                 }
 
                 SetStage(HotUpdateStage.Running);
-                return HotUpdateResult.Succeeded("Hot update Stub flow reached Running.");
+                return HotUpdateResult.Succeeded("Hot update flow reached Running.");
             }
             catch (OperationCanceledException exception)
             {

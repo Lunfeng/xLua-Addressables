@@ -11,17 +11,20 @@ namespace Game.HotUpdate
     public sealed class LuaService : ILuaService
     {
         private readonly IHotUpdateDiagnostics diagnostics;
+        private readonly IAssetService assetService;
         private readonly LuaModuleNameResolver moduleNameResolver = new LuaModuleNameResolver();
         private readonly object lifecycleSync = new object();
 
         private LuaEnv luaEnv;
         private LuaModuleLoader moduleLoader;
         private LuaEntryLifecycle entryLifecycle;
+        private LuaAssetBridge assetBridge;
         private string entryModuleName = string.Empty;
         private bool updateFaulted;
 
-        public LuaService(IHotUpdateDiagnostics diagnostics)
+        public LuaService(IAssetService assetService, IHotUpdateDiagnostics diagnostics)
         {
+            this.assetService = assetService ?? throw new ArgumentNullException(nameof(assetService));
             this.diagnostics = diagnostics ?? throw new ArgumentNullException(nameof(diagnostics));
         }
 
@@ -131,11 +134,16 @@ namespace Game.HotUpdate
             LuaEnv localEnv = null;
             LuaTable localEntryTable = null;
             LuaEntryLifecycle localLifecycle = null;
+            LuaAssetBridge localAssetBridge = null;
             try
             {
                 localEnv = new LuaEnv();
                 LuaModuleLoader localLoader = new LuaModuleLoader(packageCache, moduleNameResolver, diagnostics);
                 localEnv.AddLoader(localLoader.Load);
+
+                // Lua 只看到非泛型桥接对象，不直接接触 IAssetService、Task 或 Addressables Handle。
+                localAssetBridge = new LuaAssetBridge(assetService, diagnostics);
+                localEnv.Global.Set("Assets", localAssetBridge);
 
                 // requestedEntry 已由模块解析器和缓存校验，只包含合法模块片段。
                 object[] values = localEnv.DoString(
@@ -160,17 +168,19 @@ namespace Game.HotUpdate
                 luaEnv = localEnv;
                 moduleLoader = localLoader;
                 entryLifecycle = localLifecycle;
+                assetBridge = localAssetBridge;
                 entryModuleName = requestedEntry;
                 updateFaulted = false;
                 IsRunning = true;
 
                 localEnv = null;
                 localLifecycle = null;
+                localAssetBridge = null;
                 return HotUpdateResult.Succeeded($"Lua runtime started successfully: {requestedEntry}.");
             }
             catch (OperationCanceledException exception)
             {
-                DisposeLocalRuntime(localLifecycle, localEntryTable, localEnv);
+                DisposeLocalRuntime(localLifecycle, localEntryTable, localAssetBridge, localEnv);
                 return HotUpdateResult.Failed(
                     HotUpdateErrorCode.Cancelled,
                     exception.Message,
@@ -178,7 +188,7 @@ namespace Game.HotUpdate
             }
             catch (Exception exception)
             {
-                DisposeLocalRuntime(localLifecycle, localEntryTable, localEnv);
+                DisposeLocalRuntime(localLifecycle, localEntryTable, localAssetBridge, localEnv);
                 LuaRuntimeException runtimeException = exception as LuaRuntimeException ??
                     new LuaRuntimeException("Start", requestedEntry, exception);
                 return HotUpdateResult.Failed(
@@ -190,6 +200,23 @@ namespace Game.HotUpdate
 
         private void DisposeRuntime()
         {
+            // Main.Shutdown 已执行；此时释放桥接回调和资源，随后才能销毁 LuaEnv。
+            try
+            {
+                assetBridge?.Dispose();
+            }
+            catch (Exception exception)
+            {
+                diagnostics.LogError(
+                    HotUpdateErrorCode.LuaRuntimeFailed,
+                    "Lua asset bridge disposal failed.",
+                    exception);
+            }
+            finally
+            {
+                assetBridge = null;
+            }
+
             // LuaFunction/LuaTable 必须先于 LuaEnv 释放，否则 xLua 仍持有 Lua 引用。
             try
             {
@@ -235,6 +262,7 @@ namespace Game.HotUpdate
         private void DisposeLocalRuntime(
             LuaEntryLifecycle lifecycle,
             LuaTable entryTable,
+            LuaAssetBridge localAssetBridge,
             LuaEnv environment)
         {
             try
@@ -249,6 +277,7 @@ namespace Game.HotUpdate
 
             try
             {
+                localAssetBridge?.Dispose();
                 lifecycle?.Dispose();
                 entryTable?.Dispose();
             }

@@ -38,7 +38,7 @@ Lua 包模块当前支持：
 
 - 对 Manifest 的 `requiredLabels` 去重并计算下载大小。
 - 按阈值生成无需下载、静默下载或需要确认的计划。
-- MVP 通过 `AutoConfirmLargeDownloads` 模拟大更新确认。
+- 大更新支持通过事件异步等待 UI 确认；`AutoConfirmLargeDownloads` 仍可用于无人值守环境。
 - 使用 Unity Cache 可用空间进行下载前检查。
 - 使用 `DownloadDependenciesAsync` 和 `GetDownloadStatus()` 更新字节进度。
 - 网络/Provider 失败按配置次数递增退避重试。
@@ -85,14 +85,29 @@ Addressables 初始化当前支持：
 - 请求失败时回退稳定缓存或首包 Manifest。
 - Lua 入口成功后写入稳定 Manifest 缓存。
 
+最小更新 UI 当前支持：
+
+- 通过 Launcher 事件显示状态机阶段、下载大小、字节进度和失败信息。
+- 大更新确认或取消会异步返回下载服务，不阻塞 Unity 主线程。
+- 非强制升级失败允许重试；版本不兼容时只显示 App 升级提示。
+- MVP 使用 IMGUI，避免引入 Canvas、Prefab 或额外 UI 包。
+- UI 只发送用户意图，不直接依赖 Addressables 或 xLua。
+
+Lua 资源桥接当前支持：
+
+- 通过全局 `Assets` 对象向 Lua 暴露 Sprite、AudioClip 和 Prefab 实例加载。
+- 使用请求 ID 和一次性 Lua 回调，不向 Lua 暴露泛型、`Task` 或 Addressables Handle。
+- 成功请求返回所有权 Handle；Lua 可显式释放，Lua 运行时关闭时统一兜底释放。
+- 未完成请求会随 Lua 运行时取消，回调在 `LuaEnv` 销毁前释放。
+- xLua 生成配置只包含桥接接口、实现、结果、资源种类和错误码。
+
 ## 推荐实施顺序
 
-1. 增加最小更新 UI：显示阶段、大小、进度、确认、重试和强更提示。
-2. 为 Lua 增加少量非泛型资源桥接接口，并维护 xLua 生成配置。
-3. 增加 Editor 构建校验、Lua Address/Label 自动收集、Manifest 生成和构建报告。
-4. 扩展 AssetService 场景加载，并明确场景句柄所有权。
-5. 完成 Android IL2CPP 真机验证和 `link.xml` 校验。
-6. 第二阶段支持 iOS、Manifest 正式签名和模块化异步 Lua 包。
+1. 增加 Editor 构建校验、Lua Address/Label 自动收集、Manifest 生成和构建报告。
+2. 扩展 AssetService 场景加载，并明确场景句柄所有权。
+3. 将 MVP IMGUI 替换为正式项目 UI，并补充安全区、国际化和无障碍适配。
+4. 完成 Android IL2CPP 真机验证和 `link.xml` 校验。
+5. 第二阶段支持 iOS、Manifest 正式签名和模块化异步 Lua 包。
 
 ## 每阶段验收原则
 

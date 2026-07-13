@@ -17,6 +17,8 @@ namespace Game.HotUpdate
     {
         private readonly IAddressablesService addressablesService;
         private readonly SemaphoreSlim operationGate = new SemaphoreSlim(1, 1);
+        private readonly object confirmationSync = new object();
+        private TaskCompletionSource<bool> confirmationSource;
 
         public ContentDownloadService(IAddressablesService addressablesService)
         {
@@ -24,6 +26,15 @@ namespace Game.HotUpdate
         }
 
         public string Name => nameof(ContentDownloadService);
+        public event Action<ContentDownloadPlan> ConfirmationRequired;
+
+        public bool ResolveConfirmation(bool confirmed)
+        {
+            lock (confirmationSync)
+            {
+                return confirmationSource?.TrySetResult(confirmed) == true;
+            }
+        }
 
         public async Task<HotUpdateResult> CalculateDownloadSizeAsync(
             HotUpdateContext context,
@@ -92,7 +103,7 @@ namespace Game.HotUpdate
                     plan.UsedStableContent ? $"Using stable content. Reason: {plan.FailureReason}" : "No content download is required.");
             }
 
-            HotUpdateResult confirmation = ConfirmDownloadIfNeeded(context, plan);
+            HotUpdateResult confirmation = await ConfirmDownloadIfNeededAsync(context, plan, cancellationToken);
             if (!confirmation.IsSuccess)
             {
                 return confirmation;
@@ -353,9 +364,10 @@ namespace Game.HotUpdate
                 : DownloadPromptPolicy.Silent;
         }
 
-        private static HotUpdateResult ConfirmDownloadIfNeeded(
+        private async Task<HotUpdateResult> ConfirmDownloadIfNeededAsync(
             HotUpdateContext context,
-            ContentDownloadPlan plan)
+            ContentDownloadPlan plan,
+            CancellationToken cancellationToken)
         {
             if (plan.PromptPolicy != DownloadPromptPolicy.RequireConfirmation)
             {
@@ -365,13 +377,87 @@ namespace Game.HotUpdate
 
             if (!context.Config.AutoConfirmLargeDownloads)
             {
-                return Cancelled("Large content download requires confirmation, but no confirmation UI is connected.");
+                TaskCompletionSource<bool> source;
+                bool shouldRaiseEvent = false;
+                lock (confirmationSync)
+                {
+                    if (confirmationSource == null)
+                    {
+                        confirmationSource = new TaskCompletionSource<bool>(
+                            TaskCreationOptions.RunContinuationsAsynchronously);
+                        shouldRaiseEvent = true;
+                    }
+
+                    source = confirmationSource;
+                }
+
+                if (shouldRaiseEvent)
+                {
+                    Action<ContentDownloadPlan> handler = ConfirmationRequired;
+                    if (handler == null)
+                    {
+                        ClearConfirmation(source);
+                        return HotUpdateResult.Failed(
+                            HotUpdateErrorCode.ContentDownloadFailed,
+                            "Large download requires confirmation, but no UI is subscribed.");
+                    }
+
+                    try
+                    {
+                        handler(plan);
+                    }
+                    catch (Exception exception)
+                    {
+                        ClearConfirmation(source);
+                        return HotUpdateResult.Failed(
+                            HotUpdateErrorCode.ContentDownloadFailed,
+                            "Download confirmation UI threw an exception.",
+                            exception);
+                    }
+                }
+
+                try
+                {
+                    using (cancellationToken.Register(() => source.TrySetCanceled(cancellationToken)))
+                    {
+                        bool confirmed = await source.Task;
+                        if (!confirmed)
+                        {
+                            return Cancelled("Large content download was cancelled by the user.");
+                        }
+
+                        plan.IsConfirmed = true;
+                        context.Progress.Message = $"Large download confirmed: {plan.TotalBytes} bytes.";
+                        context.NotifyProgressChanged();
+                        return HotUpdateResult.Succeeded(context.Progress.Message);
+                    }
+                }
+                catch (OperationCanceledException)
+                {
+                    return Cancelled("Large content download confirmation was cancelled.");
+                }
+                finally
+                {
+                    ClearConfirmation(source);
+                }
             }
 
             // MVP 没有复杂 UI，使用可配置的自动确认模拟用户确认。
             plan.IsConfirmed = true;
             context.Progress.Message = $"Large download auto-confirmed: {plan.TotalBytes} bytes.";
+            context.NotifyProgressChanged();
             return HotUpdateResult.Succeeded(context.Progress.Message);
+        }
+
+        private void ClearConfirmation(TaskCompletionSource<bool> source)
+        {
+            lock (confirmationSync)
+            {
+                if (ReferenceEquals(confirmationSource, source))
+                {
+                    confirmationSource = null;
+                }
+            }
         }
 
         private static HotUpdateResult CheckDiskSpace(ContentDownloadPlan plan)
@@ -483,6 +569,7 @@ namespace Game.HotUpdate
                 ? Math.Min(1f, (float)downloadedBytes / totalBytes)
                 : 1f;
             context.Progress.Message = message;
+            context.NotifyProgressChanged();
         }
 
         private static AddressablesOperationException CreateOperationException(
